@@ -1,0 +1,367 @@
+.product-coverflow-panel {
+  position: relative;
+  overflow: hidden;
+  margin-top: 22px;
+  padding: 25px;
+  border: 1px solid #fed7aa;
+  border-radius: 23px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 247, 237, 0.96),
+      rgba(255, 255, 255, 0.98)
+    );
+  box-shadow: 0 18px 42px rgba(194, 65, 12, 0.1);
+}
+
+.product-coverflow-panel::before {
+  content: "";
+  position: absolute;
+  top: -180px;
+  right: 15%;
+  width: 420px;
+  height: 330px;
+  border-radius: 50%;
+  background: rgba(249, 115, 22, 0.16);
+  filter: blur(85px);
+  pointer-events: none;
+}
+
+.coverflow-heading {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.coverflow-label {
+  margin: 0;
+  color: #ea580c;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+
+.coverflow-heading h3 {
+  margin: 7px 0 0;
+  color: #431407;
+  font-size: 25px;
+}
+
+.coverflow-description {
+  margin: 8px 0 0;
+  color: #96715d;
+  font-size: 12px;
+}
+
+.coverflow-view-button {
+  padding: 10px 15px;
+  border: 1px solid #fb923c;
+  border-radius: 11px;
+  background: white;
+  color: #ea580c;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.coverflow-view-button:hover {
+  background: #fff7ed;
+  transform: translateY(-2px);
+}
+
+.coverflow-gallery {
+  position: relative;
+  min-height: 490px;
+  margin-top: 13px;
+  overflow: hidden;
+  outline: none;
+  perspective: 1600px;
+}
+
+.coverflow-gallery:focus-visible {
+  border-radius: 18px;
+  outline: 2px solid #f97316;
+  outline-offset: -2px;
+}
+
+.coverflow-stage {
+  position: absolute;
+  inset: 0 0 67px;
+  transform-style: preserve-3d;
+}
+
+.coverflow-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: var(--coverflow-z-index);
+  width: min(360px, 66vw);
+  height: 325px;
+  overflow: hidden;
+  border: 1px solid #fed7aa;
+  border-radius: 27px;
+  background: #fff7ed;
+  opacity: var(--coverflow-opacity);
+  cursor: pointer;
+  transform:
+    translate(-50%, -50%)
+    translateX(var(--coverflow-x))
+    translateZ(var(--coverflow-z))
+    rotateY(var(--coverflow-rotate-y))
+    rotateZ(var(--coverflow-rotate-z))
+    scale(var(--coverflow-scale));
+  transform-origin: center;
+  transform-style: preserve-3d;
+  box-shadow: 0 28px 55px rgba(124, 45, 18, 0.23);
+  transition:
+    transform 0.7s
+      cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.7s
+      cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  user-select: none;
+}
+
+.coverflow-card:hover {
+  border-color: #fb923c;
+}
+
+.coverflow-card.active-card {
+  border: 3px solid #f97316;
+  box-shadow:
+    0 35px 70px rgba(124, 45, 18, 0.28),
+    0 0 45px rgba(249, 115, 22, 0.2);
+  cursor: default;
+}
+
+.coverflow-product-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.active-card .coverflow-product-image {
+  transform: scale(1.04);
+}
+
+.coverflow-image-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(67, 20, 7, 0.07) 15%,
+      rgba(67, 20, 7, 0.08) 40%,
+      rgba(67, 20, 7, 0.88) 100%
+    );
+}
+
+.coverflow-card-top {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  left: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.coverflow-category,
+.coverflow-stock {
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 900;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+}
+
+.coverflow-category {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.9);
+  color: #c2410c;
+}
+
+.available-stock {
+  border: 1px solid rgba(22, 163, 74, 0.3);
+  background: rgba(220, 252, 231, 0.92);
+  color: #15803d;
+}
+
+.low-stock-badge {
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  background: rgba(254, 226, 226, 0.92);
+  color: #dc2626;
+}
+
+.coverflow-product-information {
+  position: absolute;
+  right: 20px;
+  bottom: 21px;
+  left: 20px;
+}
+
+.coverflow-product-information > p {
+  margin: 0;
+  color: #fdba74;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+
+.coverflow-product-information h4 {
+  margin: 7px 0 13px;
+  color: white;
+  font-size: 24px;
+  line-height: 1.1;
+  text-shadow: 0 3px 13px rgba(0, 0, 0, 0.45);
+}
+
+.coverflow-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.coverflow-price-row strong {
+  color: white;
+  font-size: 18px;
+}
+
+.coverflow-price-row button {
+  padding: 8px 11px;
+  border: 1px solid white;
+  border-radius: 9px;
+  background: white;
+  color: #c2410c;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.coverflow-price-row button:hover {
+  background: #fff7ed;
+}
+
+.coverflow-controls {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  left: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.coverflow-arrow {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #fb923c;
+  border-radius: 50%;
+  background: white;
+  color: #ea580c;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(194, 65, 12, 0.1);
+}
+
+.coverflow-arrow:hover {
+  background: #f97316;
+  color: white;
+  transform: scale(1.08);
+}
+
+.coverflow-indicators {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coverflow-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #fed7aa;
+  cursor: pointer;
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+.coverflow-dot.active-dot {
+  width: 28px;
+  background:
+    linear-gradient(
+      90deg,
+      #fb923c,
+      #ea580c
+    );
+}
+
+@media (max-width: 750px) {
+  .product-coverflow-panel {
+    padding: 20px 14px;
+  }
+
+  .coverflow-heading {
+    display: block;
+  }
+
+  .coverflow-view-button {
+    margin-top: 17px;
+  }
+
+  .coverflow-gallery {
+    min-height: 420px;
+  }
+
+  .coverflow-card {
+    width: min(290px, 72vw);
+    height: 270px;
+  }
+
+  .coverflow-product-information h4 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 470px) {
+  .coverflow-gallery {
+    min-height: 390px;
+  }
+
+  .coverflow-card {
+    width: min(245px, 72vw);
+    height: 245px;
+    border-radius: 22px;
+  }
+
+  .coverflow-product-information {
+    right: 15px;
+    bottom: 17px;
+    left: 15px;
+  }
+
+  .coverflow-product-information h4 {
+    margin-bottom: 9px;
+    font-size: 18px;
+  }
+
+  .coverflow-price-row strong {
+    font-size: 15px;
+  }
+}
