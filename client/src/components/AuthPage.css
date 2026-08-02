@@ -603,6 +603,7 @@
 .sk-auth-submit {
   width: 100%;
   min-height: 52px;
+  margin-top: 28px;
   padding: 0 18px;
 
   display: flex;
