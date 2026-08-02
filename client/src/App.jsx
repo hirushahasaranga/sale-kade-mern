@@ -192,3 +192,7 @@ export default function App() {
     </div>
   );
 }
+//cd "H:\Sale Kade\sale-kade-mern"
+//cd client
+//npm install
+//npm run dev

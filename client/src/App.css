@@ -2606,7 +2606,9 @@ img {
     grid-template-columns:
       1fr;
   }
-  /* Authentication portal */
+}
+
+/* Authentication portal */
 
 .auth-page {
   width: 100%;
@@ -2929,5 +2931,4 @@ img {
     right: 10px;
     bottom: 10px;
   }
-}
 }
