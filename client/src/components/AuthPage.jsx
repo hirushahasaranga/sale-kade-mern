@@ -722,8 +722,9 @@ export default function AuthPage({
           )}
 
           <p className="sk-auth-footer">
-            By continuing, you agree to the
-            Sale Kade portal terms.
+            Demo project only. Account data stays
+            in this browser; do not reuse a real
+            password.
           </p>
         </section>
       </section>
